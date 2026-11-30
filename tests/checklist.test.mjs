@@ -45,6 +45,14 @@ test("profiles differ in phase and item counts", () => {
   assert.equal(quick.totalItems, quick.phases.reduce((s, p) => s + p.items.length, 0));
 });
 
+test("profile item counts match the README (pinned so the docs cannot drift)", () => {
+  assert.equal(buildChecklist("example.com", "quick").totalItems, 18);
+  assert.equal(buildChecklist("example.com", "full").totalItems, 56);
+  assert.equal(buildChecklist("example.com", "api").totalItems, 54);
+  assert.equal(buildChecklist("example.com", "quick").phases.length, 6);
+  assert.equal(buildChecklist("example.com", "api").phases.length, 11);
+});
+
 test("full profile covers the OWASP-style phases", () => {
   const titles = buildChecklist("example.com", "full").phases.map((p) => p.title);
   for (const expected of [

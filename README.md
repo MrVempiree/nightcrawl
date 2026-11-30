@@ -6,7 +6,7 @@ A recon checklist planner for authorized security testing — pick a target and 
 
 ## Features
 
-- **Three profiles** — Quick recon, Full web assessment, and API focus, each generating a different phased plan.
+- **Three profiles** — Quick recon (18 items, 6 phases), Full web assessment (56 items, 11 phases), and API focus (54 items, 11 phases), each generating a different phased plan. Counts are pinned by a test, so the numbers in this README cannot drift from the code.
 - **Phased OWASP-style checklist** — Scope & authorization, Passive recon, DNS & subdomain discovery, Fingerprinting, Crawling & content discovery, Authentication testing, Authorization/IDOR, Input validation (XSS/SQLi/SSRF classes), Session management, Business logic, and Reporting.
 - **Rich items** — every checklist item carries a short description, a suggested tool/technique note, and a severity-relevance tag.
 - **Progress tracking** — per-phase and overall progress bars, persisted in `localStorage` per domain + profile, with a notes field per phase.
@@ -49,7 +49,7 @@ node --check app.js
 node --test
 ```
 
-The suite in `tests/checklist.test.mjs` covers domain validation (valid, normalized, and invalid inputs), checklist generation per profile (phase/item counts, API-specific items, item shape), progress math, and Markdown export checkbox states.
+The suite in `tests/checklist.test.mjs` covers domain validation (valid, normalized, and invalid inputs), checklist generation per profile (phase/item counts — including the pinned 18/56/54 totals, API-specific items, item shape), progress math, and Markdown export checkbox states.
 
 ## Authorized use
 
