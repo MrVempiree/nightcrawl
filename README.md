@@ -4,6 +4,8 @@
 
 A recon checklist planner for authorized security testing — pick a target and profile, get a phased OWASP-style checklist, track progress, and export it to Markdown.
 
+**Live demo:** https://mrvempiree.github.io/nightcrawl/
+
 ## Features
 
 - **Three profiles** — Quick recon (18 items, 6 phases), Full web assessment (56 items, 11 phases), and API focus (54 items, 11 phases), each generating a different phased plan. Counts are pinned by a test, so the numbers in this README cannot drift from the code.
@@ -49,7 +51,7 @@ node --check app.js
 node --test
 ```
 
-The suite in `tests/checklist.test.mjs` covers domain validation (valid, normalized, and invalid inputs), checklist generation per profile (phase/item counts — including the pinned 18/56/54 totals, API-specific items, item shape), progress math, and Markdown export checkbox states.
+The suite in `tests/checklist.test.mjs` covers domain validation (valid, normalized, and invalid inputs), checklist generation per profile (phase/item counts — including the pinned 18/56/54 totals, API-specific items, item shape), progress math, and Markdown export checkbox states. `tests/smoke.test.mjs` covers the UI coupling — every id `app.js` queries must exist in `index.html`, the profile radios must match the supported profiles — and the end-to-end flow (build → check items → progress → Markdown) for every profile.
 
 ## Authorized use
 
